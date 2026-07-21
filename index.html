@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Maria Confeitarias — Festival de Fatias e bolos artesanais na Zona Sul de São Paulo. Fatias generosas, recheios irresistíveis e entrega carinhosa." />
+  <meta name="theme-color" content="#F472B6" />
+  <meta property="og:title" content="Maria Confeitarias | Festival de Fatias · Zona Sul SP" />
+  <meta property="og:description" content="Fatias que derretem o coração. Confeitaria artesanal na Zona Sul de São Paulo." />
+  <meta property="og:type" content="website" />
+  <title>Maria Confeitarias | Festival de Fatias · Zona Sul SP</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFFFF',
+            blush: { soft: '#FFF7F9', mid: '#FFEEF2' },
+            rose: {
+              main: '#F472B6',
+              mid: '#FF8FAB',
+              light: '#FFB3C6',
+              dark: '#BE185D',
+              deeper: '#9D174D',
+            },
+            ink: { DEFAULT: '#3B1524', soft: '#6B3A4A' },
+            gold: '#E8C4C8',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'rose-sm': '0 4px 20px rgba(244, 114, 182, 0.12)',
+            'rose-md': '0 12px 40px rgba(244, 114, 182, 0.16)',
+            'rose-lg': '0 24px 60px rgba(190, 24, 93, 0.14)',
+            'rose-glow': '0 8px 32px rgba(244, 114, 182, 0.35)',
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float-slow': 'float 8s ease-in-out infinite',
+            'fade-up': 'fadeUp 0.8s ease-out forwards',
+            'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+            'shimmer': 'shimmer 3s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: '0.6' },
+              '50%': { opacity: '1' },
+            },
+            shimmer: {
+              '0%, 100%': { opacity: '0.4' },
+              '50%': { opacity: '0.9' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --rose: #F472B6;
+      --rose-dark: #BE185D;
+      --ink: #3B1524;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      color: #3B1524;
+      background: #FFFFFF;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: rgba(244, 114, 182, 0.25);
+      color: #9D174D;
+    }
+
+    /* Soft pink scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FFF7F9; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #FFB3C6, #F472B6);
+      border-radius: 999px;
+    }
+
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* Decorative flourishes */
+    .flourish {
+      display: inline-block;
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #F472B6, transparent);
+      vertical-align: middle;
+    }
+
+    .section-label {
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #BE185D;
+    }
+
+    /* Glass cards */
+    .glass {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(244, 114, 182, 0.18);
+    }
+
+    .glass-strong {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(244, 114, 182, 0.22);
+    }
+
+    /* Image overlay */
+    .img-rose-overlay {
+      position: relative;
+      overflow: hidden;
+    }
+    .img-rose-overlay::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(255, 238, 242, 0.15) 0%,
+        rgba(244, 114, 182, 0.08) 50%,
+        rgba(157, 23, 77, 0.12) 100%
+      );
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .img-rose-overlay:hover::after {
+      opacity: 0.7;
+    }
+
+    /* Hover lift */
+    .card-lift {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    @media (hover: hover) and (min-width: 640px) {
+      .card-lift:hover {
+        transform: scale(1.03) translateY(-4px);
+        box-shadow: 0 24px 50px rgba(244, 114, 182, 0.18);
+      }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, #F472B6 0%, #BE185D 100%);
+      color: white;
+      font-weight: 600;
+      padding: 0.95rem 1.75rem;
+      border-radius: 9999px;
+      box-shadow: 0 10px 30px rgba(244, 114, 182, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    }
+    .btn-primary:hover {
+      transform: scale(1.03);
+      box-shadow: 0 14px 40px rgba(190, 24, 93, 0.4);
+      filter: brightness(1.05);
+    }
+    .btn-primary:focus-visible {
+      outline: 2px solid #BE185D;
+      outline-offset: 3px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: white;
+      color: #BE185D;
+      font-weight: 600;
+      padding: 0.95rem 1.75rem;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(244, 114, 182, 0.45);
+      box-shadow: 0 4px 20px rgba(244, 114, 182, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .btn-secondary:hover {
+      transform: scale(1.03);
+      background: #FFF7F9;
+      box-shadow: 0 8px 28px rgba(244, 114, 182, 0.18);
+    }
+    .btn-secondary:focus-visible {
+      outline: 2px solid #F472B6;
+      outline-offset: 3px;
+    }
+
+    /* Header: always solid/glass so it stays visible on mobile */
+    #header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(244, 114, 182, 0.12);
+      box-shadow: 0 2px 20px rgba(244, 114, 182, 0.08);
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+    }
+    .header-scrolled {
+      background: rgba(255, 255, 255, 0.98) !important;
+      box-shadow: 0 4px 30px rgba(244, 114, 182, 0.12);
+      border-bottom-color: rgba(244, 114, 182, 0.16) !important;
+    }
+
+    /* Sugar particles */
+    .sugar {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 179, 198, 0.7), rgba(244, 114, 182, 0.15));
+      pointer-events: none;
+      animation: float 7s ease-in-out infinite;
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Mobile menu */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .mobile-menu.open {
+      max-height: 480px;
+      opacity: 1;
+    }
+
+    /* Floating WhatsApp */
+    .fab-whatsapp {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 90;
+      width: 3.75rem;
+      height: 3.75rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .fab-whatsapp:hover {
+      transform: scale(1.08);
+      box-shadow: 0 12px 36px rgba(37, 211, 102, 0.5);
+    }
+
+    /* Testimonial quote mark */
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      line-height: 1;
+      color: #FFB3C6;
+      opacity: 0.7;
+    }
+
+    /* Step number */
+    .step-num {
+      background: linear-gradient(135deg, #FFF7F9, #FFEEF2);
+      border: 1.5px solid rgba(244, 114, 182, 0.3);
+      color: #BE185D;
+    }
+
+    /* Hero gradient blob */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* Price tag */
+    .price-tag {
+      background: linear-gradient(135deg, #FFF7F9, #FFEEF2);
+      color: #BE185D;
+      font-weight: 600;
+      border: 1px solid rgba(244, 114, 182, 0.25);
+    }
+
+    /* Nav link underline */
+    .nav-link {
+      position: relative;
+      color: #6B3A4A;
+      transition: color 0.25s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, #F472B6, #BE185D);
+      transition: width 0.3s ease;
+      border-radius: 999px;
+    }
+    .nav-link:hover {
+      color: #BE185D;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Gallery hover zoom */
+    .gallery-item img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Star rating */
+    .star { color: #F472B6; }
+
+    /* Real feedback screenshot cards */
+    .feedback-card {
+      position: relative;
+      background: #fff;
+      border-radius: 1.75rem;
+      border: 1px solid rgba(244, 114, 182, 0.22);
+      box-shadow: 0 12px 40px rgba(244, 114, 182, 0.12);
+      overflow: hidden;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+    .feedback-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 24px 55px rgba(190, 24, 93, 0.16);
+    }
+    .feedback-shot {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #FFF7F9, #FFEEF2);
+    }
+    .feedback-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .feedback-shot::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 28%;
+      background: linear-gradient(to top, rgba(255,255,255,0.95), transparent);
+      pointer-events: none;
+    }
+    .feedback-badge {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #BE185D;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(244, 114, 182, 0.25);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 16px rgba(244, 114, 182, 0.15);
+    }
+
+    /* Sisters portrait frame */
+    .sisters-frame {
+      position: relative;
+    }
+    .sisters-frame::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 2.25rem;
+      border: 1px solid rgba(244, 114, 182, 0.28);
+      pointer-events: none;
+    }
+    .sisters-frame::after {
+      content: '';
+      position: absolute;
+      inset: -24px;
+      border-radius: 2.75rem;
+      border: 1px solid rgba(244, 114, 182, 0.12);
+      pointer-events: none;
+    }
+
+    /* Showcase banner */
+    .showcase-banner {
+      position: relative;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(190, 24, 93, 0.14);
+    }
+    .showcase-banner > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .showcase-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(59, 21, 36, 0.55) 0%,
+        rgba(190, 24, 93, 0.25) 45%,
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- ========== HEADER ========== -->
+  <header id="header" class="transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-14 sm:h-16 md:h-20">
+        <!-- Logo -->
+        <a href="#inicio" class="group flex items-center gap-2 min-w-0" aria-label="Maria Confeitarias — início">
+          <img
+            src="file.jpeg"
+            alt="Marias Confeitaria"
+            class="h-10 sm:h-12 w-auto object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300 flex-shrink-0"
+            width="120"
+            height="48"
+          />
+          <div class="leading-tight min-w-0">
+            <span class="font-serif text-base sm:text-lg md:text-xl font-semibold text-rose-dark tracking-tight">Maria</span>
+            <span class="font-serif text-base sm:text-lg md:text-xl font-medium text-ink/80 tracking-tight"> Confeitarias</span>
+          </div>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Menu principal">
+          <a href="#inicio" class="nav-link text-sm font-medium">Início</a>
+          <a href="#festival" class="nav-link text-sm font-medium">Festival de Fatias</a>
+          <a href="#sabores" class="nav-link text-sm font-medium">Sabores</a>
+          <a href="#irmas" class="nav-link text-sm font-medium">As Irmãs</a>
+          <a href="#como-pedir" class="nav-link text-sm font-medium">Como Pedir</a>
+          <a href="#contato" class="nav-link text-sm font-medium">Contato</a>
+        </nav>
+
+        <!-- CTA + mobile toggle -->
+        <div class="flex items-center gap-3">
+          <a
+            href="https://wa.me/5511930177715?text=Ol%C3%A1!%20Quero%20pedir%20uma%20fatia%20do%20Festival%20de%20Fatias%20%F0%9F%8D%B0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex btn-primary text-sm !py-2.5 !px-5"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Pedir no WhatsApp
+          </a>
+          <button
+            id="menu-toggle"
+            type="button"
+            class="lg:hidden flex items-center justify-center w-10 h-10 rounded-full border border-rose-light/50 text-rose-dark hover:bg-blush-soft transition-colors"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Abrir menu"
+          >
+            <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="mobile-menu lg:hidden">
+        <nav class="flex flex-col gap-1 pb-5 pt-1" aria-label="Menu mobile">
+          <a href="#inicio" class="mobile-nav-link px-3 py-3 rounded-2xl text-ink-soft font-medium hover:bg-blush-soft hover:text-rose-dark transition-colors">Início</a>
+          <a href="#festival" class="mobile-nav-link px-3 py-3 rounded-2xl text-ink-soft font-medium hover:bg-blush-soft hover:text-rose-dark transition-colors">Festival de Fatias</a>
+          <a href="#sabores" class="mobile-nav-link px-3 py-3 rounded-2xl text-ink-soft font-medium hover:bg-blush-soft hover:text-rose-dark transition-colors">Sabores</a>
+          <a href="#irmas" class="mobile-nav-link px-3 py-3 rounded-2xl text-ink-soft font-medium hover:bg-blush-soft hover:text-rose-dark transition-colors">As Irmãs</a>
+          <a href="#como-pedir" class="mobile-nav-link px-3 py-3 rounded-2xl text-ink-soft font-medium hover:bg-blush-soft hover:text-rose-dark transition-colors">Como Pedir</a>
+          <a href="#contato" class="mobile-nav-link px-3 py-3 rounded-2xl text-ink-soft font-medium hover:bg-blush-soft hover:text-rose-dark transition-colors">Contato</a>
+          <a
+            href="https://wa.me/5511930177715?text=Ol%C3%A1!%20Quero%20pedir%20uma%20fatia%20do%20Festival%20de%20Fatias%20%F0%9F%8D%B0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary text-sm mt-2"
+          >
+            Pedir no WhatsApp
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section id="inicio" class="relative min-h-[100svh] flex items-center pt-20 overflow-hidden">
+      <!-- Background -->
+      <div class="absolute inset-0 bg-gradient-to-br from-white via-blush-soft/80 to-blush-mid/60" aria-hidden="true"></div>
+      <div class="blob w-[420px] h-[420px] bg-rose-light/40 -top-20 -right-20" aria-hidden="true"></div>
+      <div class="blob w-[320px] h-[320px] bg-rose-main/20 bottom-10 -left-16" aria-hidden="true"></div>
+
+      <!-- Sugar particles -->
+      <div class="sugar w-2 h-2 top-[20%] left-[12%] animate-float" style="animation-delay: 0s" aria-hidden="true"></div>
+      <div class="sugar w-1.5 h-1.5 top-[35%] left-[28%] animate-float-slow" style="animation-delay: 1.2s" aria-hidden="true"></div>
+      <div class="sugar w-2.5 h-2.5 top-[55%] right-[18%] animate-float" style="animation-delay: 0.6s" aria-hidden="true"></div>
+      <div class="sugar w-1 h-1 top-[70%] left-[45%] animate-float-slow" style="animation-delay: 2s" aria-hidden="true"></div>
+      <div class="sugar w-2 h-2 top-[25%] right-[35%] animate-float" style="animation-delay: 1.5s" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Copy -->
+          <div class="text-center lg:text-left order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-strong text-xs font-medium text-rose-dark mb-6 shadow-rose-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-main animate-pulse-soft"></span>
+              Festival de Fatias · Zona Sul SP
+            </div>
+
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold text-ink leading-[1.08] tracking-tight mb-5">
+              Fatias que
+              <span class="relative inline-block">
+                <span class="relative z-10 italic text-rose-dark">derretem</span>
+                <span class="absolute bottom-2 left-0 right-0 h-3 bg-rose-light/40 -z-0 rounded-full" aria-hidden="true"></span>
+              </span>
+              o coração
+            </h1>
+
+            <p class="text-sm sm:text-base tracking-[0.12em] uppercase text-ink-soft font-medium mb-4">
+              Confeitaria artesanal · Festival de Fatias · Zona Sul SP
+            </p>
+
+            <p class="text-base sm:text-lg text-ink-soft leading-relaxed max-w-lg mx-auto lg:mx-0 mb-8">
+              Cada fatia é generosa, recheada com carinho e feita para o momento em que você merece se presentear.
+              O prazer de morder e sorrir — sem pressa, com muito sabor.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-10">
+              <a
+                href="https://wa.me/5511930177715?text=Ol%C3%A1!%20Quero%20minha%20fatia%20agora%20%F0%9F%8D%B0"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary w-full sm:w-auto text-base"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Quero minha fatia agora
+              </a>
+              <a
+                href="https://www.instagram.com/confeitariam.marias/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary w-full sm:w-auto text-base"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                Ver cardápio no Instagram
+              </a>
+            </div>
+
+            <!-- Social proof mini -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-sm text-ink-soft">
+              <div class="flex items-center gap-1.5">
+                <span class="star" aria-hidden="true">★★★★★</span>
+                <span class="font-semibold text-ink">4.9</span>
+              </div>
+              <span class="w-1 h-1 rounded-full bg-rose-light" aria-hidden="true"></span>
+              <span>+320 clientes apaixonados esse mês</span>
+            </div>
+          </div>
+
+          <!-- Hero image -->
+          <div class="relative order-1 lg:order-2 flex justify-center">
+            <div class="relative w-full max-w-md lg:max-w-lg">
+              <!-- Decorative ring -->
+              <div class="absolute -inset-4 rounded-[2.5rem] border border-rose-light/40 animate-pulse-soft" aria-hidden="true"></div>
+              <div class="absolute -inset-8 rounded-[3rem] border border-rose-light/20" aria-hidden="true"></div>
+
+              <div class="relative img-rose-overlay rounded-[2rem] overflow-hidden shadow-rose-lg aspect-[4/5] bg-blush-mid">
+                <img
+                  src="bolo-chocolate.webp"
+                  alt="Bolo de chocolate artesanal em fatias generosas da Maria Confeitarias"
+                  class="w-full h-full object-cover object-center"
+                  width="800"
+                  height="1000"
+                  fetchpriority="high"
+                />
+              </div>
+
+              <!-- Floating badge with real sisters -->
+              <div class="absolute -bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:-left-6 sm:bottom-10 sm:w-60 glass-strong rounded-3xl p-4 shadow-rose-md animate-float">
+                <div class="flex items-center gap-3">
+                  <img
+                    src="tres-irmas.webp"
+                    alt=""
+                    class="w-12 h-12 rounded-full object-cover object-top border-2 border-white shadow-rose-sm flex-shrink-0"
+                    width="48"
+                    height="48"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p class="text-xs font-semibold text-ink leading-tight">+320 clientes</p>
+                    <p class="text-[11px] text-ink-soft">apaixonados esse mês</p>
+                  </div>
+                </div>
+                <div class="mt-2 flex items-center gap-1 text-xs">
+                  <span class="star text-sm" aria-hidden="true">★★★★★</span>
+                  <span class="font-semibold text-rose-dark">4.9 · feitos com amor</span>
+                </div>
+              </div>
+
+              <!-- Small floating flavor chip -->
+              <div class="absolute -top-3 right-2 sm:top-8 sm:-right-4 glass-strong rounded-full px-4 py-2 shadow-rose-sm animate-float-slow text-xs font-medium text-rose-dark">
+                ✨ Morango · Kinder · Maracujá
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll hint -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-ink-soft/60" aria-hidden="true">
+        <span class="text-[10px] tracking-[0.2em] uppercase">Scroll</span>
+        <div class="w-px h-8 bg-gradient-to-b from-rose-main to-transparent"></div>
+      </div>
+    </section>
+
+    <!-- ========== FESTIVAL DE FATIAS ========== -->
+    <section id="festival" class="relative py-24 sm:py-28 md:py-32 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14 md:mb-16 reveal">
+          <p class="section-label mb-3">O sucesso da Zona Sul</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink leading-tight mb-4">
+            O Festival de Fatias que<br class="hidden sm:block" />
+            <span class="italic text-rose-dark">conquistou</span> a Zona Sul
+          </h2>
+          <div class="flex items-center justify-center gap-3 my-5" aria-hidden="true">
+            <span class="flourish"></span>
+            <svg class="w-4 h-4 text-rose-main" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9.5 2 7.5 4.5 7.5 7.5c0 1.5.5 2.8 1.3 3.8L6 21h2.2l1.2-4h5.2l1.2 4H18l-2.8-9.7c.8-1 1.3-2.3 1.3-3.8C16.5 4.5 14.5 2 12 2z"/></svg>
+            <span class="flourish"></span>
+          </div>
+          <p class="text-ink-soft text-base sm:text-lg leading-relaxed">
+            Fatias generosas, recheios aveludados e salgadinhos que fazem você voltar.
+            Escolha o seu favorito e prepare-se para se apaixonar.
+          </p>
+        </div>
+
+        <!-- Flavor cards — 6 itens = 3×2 no mobile -->
+        <div id="sabores" class="grid grid-cols-3 gap-2 sm:gap-4 md:gap-5 lg:gap-6 mb-12">
+          <!-- Card 1: Ninho -->
+          <article class="card-lift reveal reveal-delay-1 group rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-rose-light/30 shadow-rose-sm">
+            <div class="img-rose-overlay aspect-square sm:aspect-[4/3] bg-blush-mid">
+              <img src="festival-fatias.webp" alt="Vitrine do Festival de Fatias com várias fatias artesanais" class="w-full h-full object-cover object-[center_25%]" loading="lazy" width="600" height="450" />
+            </div>
+            <div class="p-2 sm:p-4 md:p-5">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-2 mb-1 sm:mb-2">
+                <h3 class="font-serif text-[0.7rem] leading-tight sm:text-base md:text-xl font-semibold text-ink">Festival de Fatias</h3>
+                <span class="price-tag text-[0.6rem] sm:text-xs px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full whitespace-nowrap self-start">R$ 28</span>
+              </div>
+              <p class="hidden sm:block text-sm text-ink-soft leading-relaxed">Ninho, chocolate, morango e muito mais. Fatias generosas, feitas no dia, prontas para derreter o coração.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Morango -->
+          <article class="card-lift reveal reveal-delay-2 group rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-rose-light/30 shadow-rose-sm">
+            <div class="img-rose-overlay aspect-square sm:aspect-[4/3] bg-blush-mid">
+              <img src="bolo-morango.webp" alt="Fatia de bolo de morango com creme e calda artesanal" class="w-full h-full object-cover object-center" loading="lazy" width="600" height="800" />
+            </div>
+            <div class="p-2 sm:p-4 md:p-5">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-2 mb-1 sm:mb-2">
+                <h3 class="font-serif text-[0.7rem] leading-tight sm:text-base md:text-xl font-semibold text-ink">Bolo de Morango</h3>
+                <span class="price-tag text-[0.6rem] sm:text-xs px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full whitespace-nowrap self-start">R$ 30</span>
+              </div>
+              <p class="hidden sm:block text-sm text-ink-soft leading-relaxed">Massa fofinha, creme suave e calda de morango generosa. Delicada, rosa e impossível de resistir.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Chocolate Kinder -->
+          <article class="card-lift reveal reveal-delay-3 group rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-rose-light/30 shadow-rose-sm">
+            <div class="img-rose-overlay aspect-square sm:aspect-[4/3] bg-blush-mid">
+              <img src="bolo-chocolate.webp" alt="Bolo de chocolate com cobertura e pedaços de Kinder" class="w-full h-full object-cover object-center" loading="lazy" width="600" height="800" />
+            </div>
+            <div class="p-2 sm:p-4 md:p-5">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-2 mb-1 sm:mb-2">
+                <h3 class="font-serif text-[0.7rem] leading-tight sm:text-base md:text-xl font-semibold text-ink">Chocolate Kinder</h3>
+                <span class="price-tag text-[0.6rem] sm:text-xs px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full whitespace-nowrap self-start">R$ 32</span>
+              </div>
+              <p class="hidden sm:block text-sm text-ink-soft leading-relaxed">Camadas densas de chocolate, creme aveludado e pedaços de Kinder por cima. O pedaço que vicia.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Copo de Chocolate -->
+          <article class="card-lift reveal reveal-delay-4 group rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-rose-light/30 shadow-rose-sm">
+            <div class="img-rose-overlay aspect-square sm:aspect-[4/3] bg-blush-mid">
+              <img src="copo-chocolate.webp" alt="Copo da felicidade com chocolate, brownie e crocante" class="w-full h-full object-cover object-center" loading="lazy" width="600" height="800" />
+            </div>
+            <div class="p-2 sm:p-4 md:p-5">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-2 mb-1 sm:mb-2">
+                <h3 class="font-serif text-[0.7rem] leading-tight sm:text-base md:text-xl font-semibold text-ink">Copo de Chocolate</h3>
+                <span class="price-tag text-[0.6rem] sm:text-xs px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full whitespace-nowrap self-start">R$ 28</span>
+              </div>
+              <p class="hidden sm:block text-sm text-ink-soft leading-relaxed">Creme de chocolate, pedaços de brownie e crocante no copo. Prático, generoso e irresistível.</p>
+            </div>
+          </article>
+
+          <!-- Card 5: Chocolate com Maracujá -->
+          <article class="card-lift reveal group rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-rose-light/30 shadow-rose-sm">
+            <div class="img-rose-overlay aspect-square sm:aspect-[4/3] bg-blush-mid">
+              <img src="bolo-dois-amores.webp" alt="Fatia de bolo de chocolate com creme e cobertura de maracujá" class="w-full h-full object-cover object-center" loading="lazy" width="600" height="800" />
+            </div>
+            <div class="p-2 sm:p-4 md:p-5">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-2 mb-1 sm:mb-2">
+                <h3 class="font-serif text-[0.7rem] leading-tight sm:text-base md:text-xl font-semibold text-ink">Chocolate c/ Maracujá</h3>
+                <span class="price-tag text-[0.6rem] sm:text-xs px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full whitespace-nowrap self-start">R$ 28</span>
+              </div>
+              <p class="hidden sm:block text-sm text-ink-soft leading-relaxed">Massa de chocolate, creme suave e cobertura de maracujá brilhante. Doce e cítrico na medida certa.</p>
+            </div>
+          </article>
+
+          <!-- Card 6: Coxinha -->
+          <article class="card-lift reveal group rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-rose-light/30 shadow-rose-sm">
+            <div class="img-rose-overlay aspect-square sm:aspect-[4/3] bg-blush-mid">
+              <img src="coxinha.webp" alt="Coxinha crocante recheada com frango desfiado e creme" class="w-full h-full object-cover object-center" loading="lazy" width="600" height="800" />
+            </div>
+            <div class="p-2 sm:p-4 md:p-5">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-2 mb-1 sm:mb-2">
+                <h3 class="font-serif text-[0.7rem] leading-tight sm:text-base md:text-xl font-semibold text-ink">Coxinha Cremosa</h3>
+                <span class="price-tag text-[0.6rem] sm:text-xs px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full whitespace-nowrap self-start">Consulte</span>
+              </div>
+              <p class="hidden sm:block text-sm text-ink-soft leading-relaxed">Crocante por fora, frango desfiado e creme derretendo por dentro. O salgado que completa o pedido.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="text-center reveal">
+          <a
+            href="https://www.instagram.com/confeitariam.marias/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            Ver todos os sabores no Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== POR QUE A MARIA? ========== -->
+    <section id="por-que" class="relative py-24 sm:py-28 md:py-32 bg-gradient-to-b from-blush-soft to-white overflow-hidden">
+      <div class="blob w-[300px] h-[300px] bg-rose-light/30 top-10 right-0" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14 md:mb-16 reveal">
+          <p class="section-label mb-3">Nossa essência</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink leading-tight mb-4">
+            Por que a <span class="italic text-rose-dark">Maria</span>?
+          </h2>
+          <p class="text-ink-soft text-base sm:text-lg leading-relaxed">
+            Porque cada detalhe foi pensado para você sentir amor no primeiro olhar — e no primeiro pedaço.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+          <div class="reveal reveal-delay-1 glass-strong rounded-3xl p-7 shadow-rose-sm card-lift text-center sm:text-left">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-blush-soft to-blush-mid border border-rose-light/40 mb-5 text-rose-dark">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 15.75c-1.5.5-3 .75-4.5.75-3.5 0-6.5-1.5-8.5-4M3 8.25c1.5-.5 3-.75 4.5-.75 3.5 0 6.5 1.5 8.5 4M12 12l9-4.5M12 12L3 7.5M12 12v9.75" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-ink mb-2">Fatias generosas</h3>
+            <p class="text-sm text-ink-soft leading-relaxed">Bem recheadas, generosas e dignas de foto. Cada pedaço é uma celebração.</p>
+          </div>
+
+          <div class="reveal reveal-delay-2 glass-strong rounded-3xl p-7 shadow-rose-sm card-lift text-center sm:text-left">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-blush-soft to-blush-mid border border-rose-light/40 mb-5 text-rose-dark">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-ink mb-2">Feitas no dia</h3>
+            <p class="text-sm text-ink-soft leading-relaxed">Ingredientes selecionados e produção diária. Frescor que se sente no primeiro aroma.</p>
+          </div>
+
+          <div class="reveal reveal-delay-3 glass-strong rounded-3xl p-7 shadow-rose-sm card-lift text-center sm:text-left">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-blush-soft to-blush-mid border border-rose-light/40 mb-5 text-rose-dark">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-ink mb-2">Embalagem linda</h3>
+            <p class="text-sm text-ink-soft leading-relaxed">Apresentação caprichada e entrega na Zona Sul. Presente pronto para alegrar o dia.</p>
+          </div>
+
+          <div class="reveal reveal-delay-4 glass-strong rounded-3xl p-7 shadow-rose-sm card-lift text-center sm:text-left">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-blush-soft to-blush-mid border border-rose-light/40 mb-5 text-rose-dark">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-ink mb-2">Atendimento carinhoso</h3>
+            <p class="text-sm text-ink-soft leading-relaxed">Pelo WhatsApp, com atenção de verdade. Pedir é fácil, rápido e delicioso.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== AS IRMÃS ========== -->
+    <section id="irmas" class="relative py-24 sm:py-28 md:py-32 bg-white overflow-hidden">
+      <div class="blob w-[380px] h-[380px] bg-rose-light/25 -left-20 top-1/3" aria-hidden="true"></div>
+      <div class="blob w-[280px] h-[280px] bg-rose-main/15 right-0 bottom-10" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-14 sm:gap-16 lg:gap-20 items-center">
+          <!-- Photo -->
+          <div class="reveal sisters-frame mx-auto w-full max-w-md lg:max-w-none">
+            <div class="relative rounded-[2rem] overflow-hidden shadow-rose-lg aspect-[3/4] sm:aspect-[4/5] bg-blush-mid">
+              <img
+                src="tres-irmas.webp"
+                alt="As três irmãs donas da Maria Confeitarias sorrindo juntas"
+                class="w-full h-full object-cover object-top"
+                loading="lazy"
+                width="672"
+                height="897"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#3B1524]/55 via-transparent to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+                <p class="font-serif text-white text-2xl sm:text-3xl font-semibold leading-tight drop-shadow">
+                  Três irmãs.<br />Um mesmo recheio de amor.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Story -->
+          <div class="reveal reveal-delay-2 text-center lg:text-left">
+            <p class="section-label mb-3">Quem faz o seu bolo</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink leading-tight mb-5">
+              As irmãs por trás de cada <span class="italic text-rose-dark">fatia</span>
+            </h2>
+            <div class="flex items-center justify-center lg:justify-start gap-3 my-5" aria-hidden="true">
+              <span class="flourish"></span>
+              <svg class="w-4 h-4 text-rose-main" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9.5 2 7.5 4.5 7.5 7.5c0 1.5.5 2.8 1.3 3.8L6 21h2.2l1.2-4h5.2l1.2 4H18l-2.8-9.7c.8-1 1.3-2.3 1.3-3.8C16.5 4.5 14.5 2 12 2z"/></svg>
+              <span class="flourish"></span>
+            </div>
+            <p class="text-ink-soft text-base sm:text-lg leading-relaxed mb-5 max-w-lg mx-auto lg:mx-0">
+              A Maria Confeitarias nasceu do afeto de três irmãs que transformam ingredientes selecionados
+              em momentos inesquecíveis. Cada receita carrega riso, cuidado e o orgulho de encher a Zona Sul de sabor.
+            </p>
+            <p class="text-ink-soft text-base leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0">
+              Mais do que uma confeitaria: é o amor de três irmãs em cada camada. Fatias generosas,
+              apresentação que encanta e um carinho que você sente do primeiro “oi” no WhatsApp ao último pedaço.
+            </p>
+
+            <ul class="space-y-3 mb-10 text-left max-w-md mx-auto lg:mx-0">
+              <li class="flex items-start gap-3">
+                <span class="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-blush-mid border border-rose-light/50 flex items-center justify-center text-rose-dark text-xs font-bold">♥</span>
+                <span class="text-sm text-ink-soft"><strong class="text-ink font-medium">Produção artesanal</strong> — feitas com carinho, no dia, para chegar fresquinhas.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-blush-mid border border-rose-light/50 flex items-center justify-center text-rose-dark text-xs font-bold">♥</span>
+                <span class="text-sm text-ink-soft"><strong class="text-ink font-medium">Atendimento de irmã</strong> — no WhatsApp, com a mesma doçura do recheio.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-blush-mid border border-rose-light/50 flex items-center justify-center text-rose-dark text-xs font-bold">♥</span>
+                <span class="text-sm text-ink-soft"><strong class="text-ink font-medium">Orgulho da Zona Sul</strong> — entregando felicidade em fatias por toda a região.</span>
+              </li>
+            </ul>
+
+            <a
+              href="https://wa.me/5511930177715?text=Ol%C3%A1!%20Quero%20conhecer%20as%20fatias%20da%20Maria%20Confeitarias%20%F0%9F%8D%B0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Pedir com as irmãs no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COMO PEDIR ========== -->
+    <section id="como-pedir" class="relative py-24 sm:py-28 md:py-32 bg-gradient-to-b from-white via-blush-soft to-blush-mid overflow-hidden">
+      <div class="blob w-[400px] h-[400px] bg-rose-main/15 bottom-0 left-1/2 -translate-x-1/2" aria-hidden="true"></div>
+
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14 md:mb-16 reveal">
+          <p class="section-label mb-3">Simples e rápido</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink leading-tight mb-4">
+            Como <span class="italic text-rose-dark">pedir</span>
+          </h2>
+          <p class="text-ink-soft text-base sm:text-lg leading-relaxed">
+            Três passos entre você e a fatia dos sonhos. Sem complicação, só desejo.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 md:gap-8 mb-14">
+          <div class="reveal reveal-delay-1 relative text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full step-num font-serif text-2xl font-semibold shadow-rose-sm mb-5">1</div>
+            <h3 class="font-serif text-2xl font-semibold text-ink mb-2">Escolha o sabor</h3>
+            <p class="text-sm text-ink-soft leading-relaxed max-w-xs mx-auto">
+              Explore o cardápio no Instagram e escolha a fatia que falou mais alto com o seu coração.
+            </p>
+            <!-- Connector line (desktop) -->
+            <div class="hidden md:block absolute top-8 left-[60%] w-[80%] h-px bg-gradient-to-r from-rose-light to-transparent" aria-hidden="true"></div>
+          </div>
+
+          <div class="reveal reveal-delay-2 relative text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full step-num font-serif text-2xl font-semibold shadow-rose-sm mb-5">2</div>
+            <h3 class="font-serif text-2xl font-semibold text-ink mb-2">Chame no WhatsApp</h3>
+            <p class="text-sm text-ink-soft leading-relaxed max-w-xs mx-auto">
+              Envie mensagem pelo link da bio ou pelo botão da página. Respondemos com carinho e rapidez.
+            </p>
+            <div class="hidden md:block absolute top-8 left-[60%] w-[80%] h-px bg-gradient-to-r from-rose-light to-transparent" aria-hidden="true"></div>
+          </div>
+
+          <div class="reveal reveal-delay-3 text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full step-num font-serif text-2xl font-semibold shadow-rose-sm mb-5">3</div>
+            <h3 class="font-serif text-2xl font-semibold text-ink mb-2">Receba ou retire</h3>
+            <p class="text-sm text-ink-soft leading-relaxed max-w-xs mx-auto">
+              Entrega em toda a Zona Sul ou retirada. Sua fatia chega fresquinha e pronta para o momento.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mega CTA -->
+        <div class="reveal text-center glass-strong rounded-[2rem] p-8 sm:p-12 shadow-rose-lg border border-rose-light/40">
+          <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-2">
+            Sua fatia está a uma mensagem de distância
+          </p>
+          <p class="text-ink-soft text-sm sm:text-base mb-8 max-w-md mx-auto">
+            Respondemos em até 15 minutos · Entrega em toda Zona Sul de São Paulo
+          </p>
+          <a
+            href="https://wa.me/5511930177715?text=Ol%C3%A1!%20Quero%20pedir%20uma%20fatia%20do%20Festival%20de%20Fatias%20%F0%9F%8D%B0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary text-base sm:text-lg !px-8 sm:!px-12 !py-4 w-full sm:w-auto"
+          >
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Chamar no WhatsApp agora
+          </a>
+          <p class="mt-6 text-xs text-ink-soft">
+            Ou siga
+            <a href="https://www.instagram.com/confeitariam.marias/" target="_blank" rel="noopener noreferrer" class="font-semibold text-rose-dark hover:underline">@confeitariam.marias</a>
+            e chame pelo link da bio
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer id="contato" class="relative bg-white border-t border-rose-light/30 pt-20 sm:pt-16 pb-12 sm:pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-10 md:gap-8 mb-12">
+        <!-- Brand -->
+        <div class="text-center md:text-left">
+          <a href="#inicio" class="inline-flex items-center gap-2.5 mb-4">
+            <img
+              src="file.jpeg"
+              alt="Marias Confeitaria"
+              class="h-14 w-auto object-contain"
+              width="140"
+              height="56"
+            />
+            <span class="font-serif text-xl font-semibold text-rose-dark">Maria Confeitarias</span>
+          </a>
+          <p class="text-sm text-ink-soft leading-relaxed max-w-xs mx-auto md:mx-0">
+            Confeitaria artesanal especializada em Festival de Fatias. Feito com amor e muito recheio.
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div class="text-center">
+          <p class="section-label mb-4">Navegação</p>
+          <nav class="flex flex-col gap-2" aria-label="Rodapé">
+            <a href="#inicio" class="text-sm text-ink-soft hover:text-rose-dark transition-colors">Início</a>
+            <a href="#festival" class="text-sm text-ink-soft hover:text-rose-dark transition-colors">Festival de Fatias</a>
+            <a href="#sabores" class="text-sm text-ink-soft hover:text-rose-dark transition-colors">Sabores</a>
+            <a href="#como-pedir" class="text-sm text-ink-soft hover:text-rose-dark transition-colors">Como Pedir</a>
+          </nav>
+        </div>
+
+        <!-- Contact -->
+        <div class="text-center md:text-right">
+          <p class="section-label mb-4">Contato</p>
+          <ul class="space-y-3 text-sm text-ink-soft">
+            <li>
+              <a href="https://www.instagram.com/confeitariam.marias/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-rose-dark transition-colors md:justify-end">
+                <svg class="w-4 h-4 text-rose-main" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                @confeitariam.marias
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/5511930177715?text=Ol%C3%A1!%20Vim%20pela%20landing%20page%20%F0%9F%8D%B0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-rose-dark transition-colors md:justify-end">
+                <svg class="w-4 h-4 text-rose-main" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp (link da bio)
+              </a>
+            </li>
+            <li class="inline-flex items-center gap-2 md:justify-end w-full">
+              <svg class="w-4 h-4 text-rose-main flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+              Zona Sul · São Paulo
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-rose-light/25 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <p class="text-xs text-ink-soft">
+          © <span id="year"></span> Maria Confeitarias. Todos os direitos reservados.
+        </p>
+        <p class="font-serif text-sm italic text-rose-dark/80">
+          Feito com amor e muito recheio ♥
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp FAB -->
+  <a
+    href="https://wa.me/5511930177715?text=Ol%C3%A1!%20Quero%20pedir%20uma%20fatia%20do%20Festival%20de%20Fatias%20%F0%9F%8D%B0"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="fab-whatsapp"
+    aria-label="Pedir no WhatsApp"
+  >
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Header scroll
+    const header = document.getElementById('header');
+    const onScroll = () => {
+      if (window.scrollY > 24) header.classList.add('header-scrolled');
+      else header.classList.remove('header-scrolled');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile menu
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Abrir menu');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
